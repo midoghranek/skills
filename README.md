@@ -65,3 +65,7 @@ A second sample, an all-day work screen, and what was not tested: [docs/examples
 4. Keep it general: no product names, no private data, no paths from one machine.
 5. Try it on a real case, fix what was unclear, and note what you did not test.
 6. Run `claude plugin validate .` and `claude plugin validate plugins/<field>`, then add the skill to the table above.
+
+## License
+
+[MIT](LICENSE)
