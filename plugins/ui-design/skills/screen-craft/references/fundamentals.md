@@ -8,13 +8,13 @@ Four roles are enough for one screen:
 
 | Role | Phone | Desktop | Notes |
 | :- | :- | :- | :- |
-| Key value | 56-80 | 64-96 | Glance screens. One or two characters can go to 128. On task screens 32-40, on workbenches 24-40, larger when read from a distance |
+| Key value | 56-80 | 64-96 | Glance screens. One or two characters can go to 128. On task screens 32-40, on workbenches 24-40. Go up to double when it stands beside a drawn signature or is read from a distance |
 | Heading | 24-28 | 24-32 | |
 | Body | 16-17 | 14-16 | Inputs stay at 16 or more on phones, or iOS zooms in |
 | Detail | 13-14 | 12-13 | Never below 12 |
 
 - Neighboring roles differ by at least 1.2x. The key value is at least 2x the next size on glance screens.
-- Prefer weight or color over a fifth size. Lettering inside the signature does not count.
+- Prefer weight or color over a fifth size. Lettering inside the signature and a unit beside its value do not count as sizes.
 - Units: about 40-50% of the value's size, lighter color, same baseline.
 - Numbers that change or line up in columns: `font-variant-numeric: tabular-nums`.
 - Line height: 1.0-1.1 for the key value, 1.2-1.3 for headings, 1.5 for body.
@@ -30,6 +30,7 @@ Four roles are enough for one screen:
 ## Color
 
 - Neutrals do about 90% of the work. Tint them slightly toward the accent instead of using pure gray.
+- The primary action is filled with the accent. Secondary actions are outlined or plain text. An outlined primary action reads as optional. Switches and the data inside a signature take the ink color or a state color, not the accent.
 - Status needs a word or an icon too, never color alone.
 - Dark mode is its own design: lift surfaces with lightness, not shadow; lower the accent's saturation; no pure white text on pure black.
 
@@ -41,6 +42,6 @@ Four roles are enough for one screen:
 
 ## Minimums
 
-- Text contrast 4.5:1; 3:1 for text from 24px, or 18.7px bold, and for control borders and meaningful graphics. Measure with `scripts/contrast.mjs`.
+- Text contrast 4.5:1; 3:1 for text from 24px, or 18.7px bold, and for control borders and meaningful graphics. Measure with `scripts/contrast.mjs`, or over a picture with `scripts/image.mjs contrast`.
 - Touch targets: 44x44 pt on iOS, 48x48 dp on Android, 24x24 CSS px as the web floor.
 - Layout survives 200% text and 320px width with no sideways scroll.

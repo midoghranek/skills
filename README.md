@@ -2,6 +2,32 @@
 
 General skills for AI coding agents, usable in any project. The same files work in Claude Code and in Codex.
 
+## screen-craft
+
+It takes a generic screen and gives it a clear priority and a character of its own. The data stays the same.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/examples/screen-craft/tide-crossing/day-night.webp">
+  <img src="docs/examples/screen-craft/tide-crossing/loop.webp" width="1000" alt="Animation: a generic purple app screen with equal cards is wiped away. Behind it is the same app as a sunlit road to an island with a lighthouse. Night falls, the sea covers the road and the lighthouse beam moves.">
+</picture>
+
+A tide crossing app. The sea stands where the data says it stands. [Sharper video](docs/examples/screen-craft/tide-crossing/loop.mp4)
+
+| | |
+| :-: | :-: |
+| <img src="docs/examples/screen-craft/night-sky/before-after.webp" width="480" alt="Before: a dark dashboard of equal cards. After: a starry sky with Orion and Jupiter marked, and the best hours as the largest text."> | <img src="docs/examples/screen-craft/waiting-room/before-after.webp" width="480" alt="Before: six equal cards in Arabic. After: a waiting room where numbered chairs show the queue."> |
+| **Night sky.** Six cards became the sky itself, with the best hours first. | **Waiting room.** The queue became chairs, and "3 ahead" is on the wall. |
+| <img src="docs/examples/screen-craft/parking/before-after.webp" width="480" alt="Before: cards with emoji. After: a parking meter showing that parking ends at 15:40."> | <img src="docs/examples/screen-craft/settings/before-after.webp" width="480" alt="Before: seven equal cards with switches. After: a plain grouped list with the leak alarm on top."> |
+| **Parking.** The end time leads, on a meter that you adjust. | **Settings.** No illustration here, only order and type. |
+
+**Greenhouse.** House 3 is dry. You see it, and the button that fixes it, before anything else.
+
+<img src="docs/examples/screen-craft/greenhouse/before-after.webp" width="1000" alt="Before: an Arabic dashboard of equal cards. After: six greenhouses in cross-section with wet soil drawn to its percentage. House 3 is dry at 31% beside a button that opens its valve.">
+
+The "before" screens were written for this page in the usual generic style. [All examples](docs/examples/screen-craft/README.md) shows one stage by stage, how each was made, and what was not tested.
+
+## What is inside
+
 Skills are grouped by field. Each field is a plugin, so you install only the ones you need.
 
 | Plugin | Skill | What it does |
@@ -46,16 +72,6 @@ codex plugin marketplace upgrade midoghranek-skills
 ```
 
 There is no version number on purpose: every pushed commit counts as a new version.
-
-## Example
-
-`screen-craft` applied to a sample waiting-room screen. Both pictures hold the same booking.
-
-| Before | After |
-| :-: | :-: |
-| <img src="docs/examples/screen-craft/waiting-room/before.png" width="300" alt="Before: purple gradient, greeting, and six equal cards with emoji"> | <img src="docs/examples/screen-craft/waiting-room/after.png" width="300" alt="After: a large 3 for people ahead, and the queue drawn as numbered seats beside the room door"> |
-
-A second sample, an all-day work screen, and what was not tested: [docs/examples/screen-craft](docs/examples/screen-craft/README.md).
 
 ## Add a skill
 

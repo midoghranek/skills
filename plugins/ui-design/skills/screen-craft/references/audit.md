@@ -1,6 +1,6 @@
 # Audit
 
-Go through it against the rendered picture. Fix, render again, then report only what is left.
+Check against the rendered picture. Fix, render again, then report only what is left.
 
 ## Signs of a generic AI look
 
@@ -20,6 +20,18 @@ Each of these needs a reason from this product. Without one, decoration and slog
 
 Then the opposite failure: has the signature turned into decoration, or slowed the one thing down?
 
+## Signs of a timid result
+
+On glance and task screens, fix any of these:
+
+- No filled primary action, or no accent anywhere
+- A palette of grays, or of one pale tint, with nothing taken from the subject
+- A signature drawn in flat single tones, or smaller than the key value on a glance screen
+- A large empty area that no content or state will fill
+- Nothing a person would mention when describing the screen, unless the signature was skipped on purpose
+
+On a workbench, check only the primary action and the empty area.
+
 ## Priority and layout
 
 - [ ] The one thing is found first in the final render, blurred (stage 3)
@@ -32,17 +44,17 @@ Then the opposite failure: has the signature turned into decoration, or slowed t
 - [ ] Zero, very large, negative and missing values; longest name; one item and many
 - [ ] Offline or stale data is labeled with its time, if that can happen
 
-For a mockup, build the most common state and list the rest as not built. For production code, build every state the screen can reach. With live data, at least describe two: stale, and finished (the count reached zero, it is your turn).
+For a mockup, build the most common state and list the rest as not built. For production code, build every reachable state. With live data, describe at least two: stale, and finished (the count reached zero).
 
-If the picture looks broken in a way the code does not explain (missing digits, collapsed columns), test a tiny file first: the renderer or font may be at fault, not the design.
+If the picture looks broken in a way the code does not explain (missing digits, collapsed columns), test a tiny file first: the renderer or font may be at fault.
 
 ## Accessibility
 
-- [ ] Contrast measured: `node scripts/contrast.mjs <text> <background> ...`
+- [ ] Contrast measured: `node scripts/contrast.mjs <text> <background> ...`. Over an image or gradient, hide the text, render, and run `node scripts/image.mjs contrast shot.png <x> <y> <w> <h> <text>` per text block
 - [ ] Meaning never depends on color alone
 - [ ] Real buttons, links, headings and labels; visible focus; logical focus order
 - [ ] A drawn signature has a text equivalent, or is hidden when the text already says it
-- [ ] Targets are large enough; 200% text and 320px width hold
+- [ ] Targets are large enough; 200% text and 320px width hold, or are reported as not checked
 - [ ] Reduced motion and reduced transparency are respected
 
 ## Performance

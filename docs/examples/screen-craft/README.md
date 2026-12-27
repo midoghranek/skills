@@ -1,43 +1,119 @@
-# screen-craft trials
+# screen-craft examples
 
-Both samples were made for these tests. Each `before.html` was written on purpose with the usual generic AI look. Each `after.html` was made by a separate agent that was given only the skill, the before file and one sentence on who uses the screen. People and data are invented.
+Each example is a real run of the skill. A separate agent got the skill, the "before" file and one sentence on who uses the screen. The data is the same on both sides.
 
-## Waiting room: a glance screen
+- The "before" screens were written for this page, on purpose, in the usual generic AI style.
+- All products, places, people and numbers are invented.
+- Claude Opus made the results, except the tide crossing, which Claude Fable made.
 
-What a patient sees on their phone while waiting at a clinic. Egyptian Arabic, RTL, 390x844.
+| Example | Kind of screen | One thing | Signature |
+| :- | :- | :- | :- |
+| [Tide crossing](#tide-crossing) | Glance, phone, day and night | Time until the road floods or opens | The sea against the road, in a rendered scene |
+| [Night sky](#night-sky) | Glance, phone, dark | The best hours to look up | Tonight's sky, with Jupiter and Orion in place |
+| [Greenhouse](#greenhouse) | Glance, desktop, Arabic RTL | The one house that needs water | A cutaway of the farm, wet soil drawn to its percentage |
+| [Waiting room](#waiting-room) | Glance, phone, Arabic RTL | People ahead of you | The queue as numbered chairs beside the lit door |
+| [Parking](#parking-the-four-stages) | Task, phone | When the parking ends | A parking meter that holds the controls |
+| [Leak sensor settings](#leak-sensor-settings) | Settings, phone | The alarm that matters most | None, on purpose |
+| [Returns desk](#returns-desk) | All-day work, desktop | Where the last book goes | Call numbers set like spine labels |
+
+## Tide crossing
+
+A road to an island that the sea covers twice a day. People check it before they drive.
+
+![Two phones side by side. By day the road curves to an island with a lighthouse and the screen says 1 h 24 min until it floods. At night the same road is under moonlit water and the screen says 2 h 30 min until it opens.](tide-crossing/day-night.webp)
+
+- **What changed:** eight equal cards became one answer. The road is dry or under water, in the picture as in the numbers.
+- **Removed:** the greeting, slogan and emoji, and a progress bar that matched no number.
+- **How it was made:** both pictures are one Blender scene from one camera ([scene.py](tide-crossing/scene.py), then [post.py](tide-crossing/post.py)). All text is HTML over it ([day](tide-crossing/day.html), [night](tide-crossing/night.html)).
+- **Limits:** only two water levels exist. A real product needs a picture for each level or a live 3D view.
+
+## Night sky
+
+Is tonight worth going out for, and when?
+
+![Before: a dark dashboard of equal cards with emoji. After: a starry sky with Orion and Jupiter marked, a telescope beside a red lantern, and 22:40 to 01:15 as the largest text.](night-sky/before-after.webp)
+
+- **What changed:** the hours come first, and the sky shows where to look. The accent is the red of the lantern, which is easier on eyes that are used to the dark.
+- **How it was made:** the stars are drawn with numpy and the ground is rendered in Blender ([scene.py](night-sky/scene.py)). Star positions are approximate, not checked against a catalogue.
+- **Limits:** a cloudy or moonlit night needs its own picture.
+
+## Greenhouse
+
+A farm manager checks a few times a day whether any house needs water.
+
+![Before: a dashboard of equal cards with emoji and gradient buttons, in Arabic. After: six greenhouses in cross-section with crops, roots and wet soil at different depths. House 3 is dry, and 31% is the largest text beside a blue button that opens its valve.](greenhouse/before-after.webp)
+
+- **What changed:** the problem and its action are read first. The other five houses stay visible as proof that they are fine.
+- **How it was made:** SVG in one HTML file ([after.html](greenhouse/after.html)).
+- **Limits:** drawn for six houses at 1200x760.
+
+## Waiting room
+
+What a patient sees on their phone while waiting at a clinic.
+
+![Before: a purple header and six equal cards with emoji, in Arabic. After: a waiting room with a large 3 on the wall, three white chairs numbered 21 to 23, a yellow chair 24, and a lit door with 20 inside.](waiting-room/before-after.webp)
+
+- **What changed:** "3 ahead of you" is painted on the wall, and the chairs show the same queue.
+- **Assumption:** chairs 21, 22 and 23 are worked out from 20 inside, 24 yours and 3 ahead.
+- **Limits:** the chairs are drawn for a queue of three.
+
+## Parking, the four stages
+
+Choose how long to park, then pay. For this run the agent saved its work after each stage.
+
+![Four phones: the generic before, the plain layout after stage 2, the same layout with a parking meter after stage 3, and the audited result.](parking/stages.webp)
+
+1. **Purpose.** A driver at the kerb, phone in one hand, for under a minute. The one thing is when the parking ends, 15:40, because that is what they compare with their plans.
+2. **Fundamentals.** Order, sizes, spacing and one accent. The screen already works here. ([stage-2.html](parking/stage-2.html))
+3. **Signature.** A parking meter with 12 cells of 15 minutes, up to the 3 hour limit. It holds the - and + buttons. ([stage-3.html](parking/stage-3.html))
+4. **Audit.** Six fixes. Among them: the needle ran into the digits at 3 hours, unused cells had a contrast of 1.28:1, and the reminder switch was too small to tap. ([after.html](parking/after.html))
+
+## Leak sensor settings
+
+People open it once in a while to change one thing.
+
+![Before: seven equal cards with emoji and gradient switches. After: a plain list with the leak alarm large on a dark panel at the top.](settings/before-after.webp)
+
+- **What changed:** order, grouping and type. The skill skips the signature on settings screens.
+- **Reported, not changed:** "Always on" sits beside a switch that can turn it off.
+
+## Returns desk
+
+Library staff keep it open all day beside a barcode scanner. This one was made with an earlier version of the skill.
 
 | Before | After |
 | :-: | :-: |
-| <img src="waiting-room/before.png" width="280" alt="Before: purple gradient, greeting, and six equal cards with emoji"> | <img src="waiting-room/after.png" width="280" alt="After: a large 3 for people ahead, and the queue drawn as numbered seats beside the room door"> |
+| <img src="returns-desk/before.webp" width="420" alt="Before: greeting banner, four number cards with emoji, and a list with colored pills"> | <img src="returns-desk/after.webp" width="420" alt="After: scan field on top, then a large panel saying where the last book goes, then a plain list"> |
 
-- **The one thing:** how many people are ahead.
-- **Signature:** the queue itself, drawn as numbered seats beside the lit door of the room.
-- **Removed:** a slogan, and a progress bar at 75% that matched no number on the screen.
-- **Assumption:** seats 21, 22 and 23 are worked out from 20 inside, 24 yours and 3 ahead.
+On work screens the skill asks for a quiet signature, so staff can read the same places all day.
 
-## Returns desk: an all-day work screen
+## What the skill adds, and what it does not
 
-What library staff keep open beside a barcode scanner. English, 1200x760.
+We also asked the same model for two of these screens with the same data, but without the skill and without the "before" file. It did well:
 
-| Before | After |
+| Greenhouse, without the skill | Parking, without the skill |
 | :-: | :-: |
-| <img src="returns-desk/before.png" width="420" alt="Before: greeting banner, four number cards with emoji, and a list with colored pills"> | <img src="returns-desk/after.png" width="420" alt="After: scan field on top, then a large panel saying where the last book goes, then a plain list"> |
+| <img src="greenhouse/without-skill.webp" width="520" alt="A tidy green dashboard with the dry house in a large panel and equal cards below"> | <img src="parking/without-skill.webp" width="220" alt="A parking screen with a car on a time ruler and 15:40 as the largest text"> |
 
-- **The one thing:** where the book just scanned goes.
-- **Signature:** a quiet one, as the skill asks for on work screens: call numbers set like spine labels.
-- **Removed:** the greeting, slogan, emoji, pills and the "Tools" heading.
-- **Source gap:** the late book shows a fine but no destination. It was left as it is and reported.
+A strong model can design a good new screen from a plain request. We expect the skill to help most with redesigning a generic screen that already exists, keeping every fact while doing it, deciding when a screen should stay quiet, and the audit at the end. We have not measured it with weaker models.
 
-## What the trials changed in the skill
+## How the skill was improved
 
-- After the first: the blur check moved to after the signature, because the door first drew more attention than the number. Rules were added for contradictory data, derived values, cancel and delete, safe areas, and Arabic fonts with missing digits.
-- After the second: state colors were separated from the accent, the blur check now covers the most common state, and the report lists assumptions and source errors.
+Claude Fable reviewed the skill after the first trials. It judged the results correct but timid. The same waiting room shows the difference:
+
+![Three phones: the generic before, a flat first version, and the fuller reviewed version.](waiting-room/skill-review.webp)
+
+- On glance screens the skill now asks for the richest idea that can be built well. The old text stopped at the first one that worked.
+- The palette comes from the subject, and the main action is filled.
+- Drawn objects need a light direction, tones and a shadow.
+- The audit has a list of signs that a result is too timid.
+- There is new help for rendered scenes, and a script that checks contrast on a picture.
+
+This is one run of each version, so chance plays a part.
 
 ## Not tested
 
-- The small edits made after the second trial.
 - A real browser or phone. The pictures come from a static HTML renderer.
-- The same agent working without the skill, for comparison.
-- A form or another step-by-step task screen.
 - A design made with Codex. The skill was only installed and found there.
-- 320px width, 200% text, screen readers, dark mode and most other states.
+- Small wording edits made after most of these runs.
+- 200% text, screen readers, and most loading, error and empty states.

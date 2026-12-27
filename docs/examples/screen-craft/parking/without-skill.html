@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390"><title>Pay for parking</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#F2F4F7;color:#131C2E;font-family:Inter,sans-serif;font-size:15px;line-height:20px;position:relative;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;border:0;background:none;display:flex;align-items:center;justify-content:center}
+.status{height:44px;padding:14px 24px 0;font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between}
+.head>div,.car>div{flex:1 1 auto;white-space:nowrap}
+.head{padding:8px 24px 0}
+h1{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.3px}
+.mut{color:#556074}
+.link{height:44px;padding:0;border-radius:22px;background:#E1E7F3;color:#173FA8;font-weight:600;font-size:14px;white-space:nowrap;width:124px;flex:0 0 124px}
+.end{padding:28px 24px 0}
+.big{font-size:88px;line-height:84px;font-weight:700;letter-spacing:-3px;margin-left:-5px}
+.street{display:block;margin-top:16px}
+.step{padding:20px 24px 0}
+.rb{width:56px;height:56px;border-radius:28px;background:#fff;box-shadow:0 1px 2px rgba(19,28,46,.12),0 4px 12px rgba(19,28,46,.07)}
+.dur{text-align:center}.dur b{display:block;font-size:22px;line-height:28px;letter-spacing:-.3px}
+.dur span,.sm{font-size:14px}
+.car{padding:24px 24px 12px}
+.plate{display:inline-block;border:1.5px solid #131C2E;border-radius:5px;background:#fff;font-weight:700;font-size:14px;line-height:20px;padding:0 8px;letter-spacing:.6px;margin-top:4px}
+.rem{margin:0 24px;height:48px;border-top:1px solid #D9DEE7}
+.tog{width:50px;height:30px;border-radius:15px;background:#1D4ED8;position:relative}
+.tog i{position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:12px;background:#fff}
+.pay{position:absolute;left:0;right:0;bottom:0;height:172px;background:#fff;border-radius:24px 24px 0 0;padding:16px 24px 0;box-shadow:0 -6px 24px rgba(19,28,46,.08)}
+.tot{font-size:34px;line-height:40px;font-weight:700;letter-spacing:-1px}
+.go{width:342px;height:56px;margin-top:14px;border-radius:16px;background:#1D4ED8;color:#fff;font-size:17px;font-weight:600}
+</style></head><body>
+<div class="status">14:10</div>
+<div class="head row"><div><h1>Zone 214</h1><p class="mut">Mill Street, free after 18:00</p></div><button class="link">Change zone</button></div>
+<div class="end"><p class="mut">Parking ends at</p><div class="big">15:40</div></div>
+<svg class="street" width="390" height="180" viewBox="0 0 390 180" role="img" aria-label="Paid from 14:10 to 15:40, longest stay until 17:10">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C93F5"/><stop offset=".5" stop-color="#3B76EA"/><stop offset="1" stop-color="#2456C4"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EA1F8"/><stop offset="1" stop-color="#3D77E8"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22324F"/><stop offset="1" stop-color="#0E1728"/></linearGradient>
+</defs>
+<rect width="390" height="52" fill="#DCE1E9"/>
+<rect y="48" width="390" height="8" fill="#B4BCC9"/><rect y="55" width="390" height="3" fill="#171D28"/>
+<rect y="57" width="390" height="123" fill="#2C3442"/>
+<g font-family="Inter" font-size="13" font-weight="600"><text x="24" y="25" fill="#131C2E">14:10</text><text x="195" y="25" fill="#131C2E" text-anchor="middle" font-weight="700">15:40</text><text x="366" y="25" fill="#556074" text-anchor="end">3 h max</text></g>
+<rect x="22.75" y="34" width="2.5" height="14" rx=".7" fill="#1B2A4A"/><rect x="51.75" y="40" width="1.5" height="8" rx=".7" fill="#1B2A4A"/><rect x="80.25" y="40" width="1.5" height="8" rx=".7" fill="#1B2A4A"/><rect x="108.75" y="40" width="1.5" height="8" rx=".7" fill="#1B2A4A"/><rect x="136.75" y="34" width="2.5" height="14" rx=".7" fill="#1B2A4A"/><rect x="165.75" y="40" width="1.5" height="8" rx=".7" fill="#1B2A4A"/><rect x="194.25" y="40" width="1.5" height="8" rx=".7" fill="#1B2A4A"/><rect x="222.75" y="40" width="1.5" height="8" rx=".7" fill="#8D95A3"/><rect x="250.75" y="34" width="2.5" height="14" rx=".7" fill="#8D95A3"/><rect x="279.75" y="40" width="1.5" height="8" rx=".7" fill="#8D95A3"/><rect x="308.25" y="40" width="1.5" height="8" rx=".7" fill="#8D95A3"/><rect x="336.75" y="40" width="1.5" height="8" rx=".7" fill="#8D95A3"/><rect x="364.75" y="34" width="2.5" height="14" rx=".7" fill="#8D95A3"/>
+<rect x="195" y="62" width="171" height="86" fill="none" stroke="#7C879A" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="24" y="62" width="171" height="86" fill="#3A5287" stroke="#fff" stroke-width="3"/>
+<g transform="translate(39 73)">
+<rect x="3" y="5" width="134" height="62" rx="20" fill="#121A2B" opacity=".45"/>
+<rect x="20" y="0" width="22" height="64" rx="4" fill="#0B1220"/><rect x="94" y="0" width="22" height="64" rx="4" fill="#0B1220"/>
+<path d="M14 3H104C122 3 134 12 134 32S122 61 104 61H14C5 61 1 55 1 46V18C1 9 5 3 14 3Z" fill="url(#b)"/>
+<path d="M84 4L90-3Q95-3 94 4ZM84 60L90 67Q95 67 94 60Z" fill="#2B62D6"/>
+<path d="M80 11L99 8C105 16 105 48 99 56L80 53C83 42 83 22 80 11Z" fill="url(#g)"/>
+<path d="M19 12L9 10C6 18 6 46 9 54L19 52C17 42 17 22 19 12Z" fill="url(#g)"/>
+<path d="M23 8H76L92 6H18ZM23 56H76L92 58H18Z" fill="#14203A"/>
+<rect x="20" y="11" width="60" height="42" rx="7" fill="url(#r)"/>
+<path d="M106 17Q120 19 128 25M106 47Q120 45 128 39" stroke="#2456C4" stroke-width="1.5" fill="none"/>
+<path d="M118 8Q128 12 131 20L124 17Q120 13 118 8ZM118 56Q128 52 131 44L124 47Q120 51 118 56Z" fill="#FFF3CF"/>
+<rect x="1" y="12" width="4" height="9" rx="2" fill="#E5484D"/><rect x="1" y="43" width="4" height="9" rx="2" fill="#E5484D"/>
+</g>
+<rect x="183" y="81" width="24" height="48" rx="12" fill="#fff"/><path d="M192 98v14M198 98v14" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/>
+<path d="M0 166H390" stroke="#C9D0DB" stroke-width="3" stroke-dasharray="26 20"/>
+</svg>
+<div class="step row"><button class="rb" aria-label="15 minutes less"><svg width="22" height="22"><path d="M4 11H18" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+<div class="dur"><b>1 h 30 min</b><span class="mut">15 min steps, up to 3 h</span></div>
+<button class="rb" aria-label="15 minutes more"><svg width="22" height="22"><path d="M4 11H18M11 4V18" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round"/></svg></button></div>
+<div class="car row"><div><p style="font-weight:600">Omar’s blue hatchback</p><span class="plate">47 KRD 19</span></div><button class="link">Change car</button></div>
+<div class="rem row"><span>Remind me 10 min before the end</span><button class="tog" role="switch" aria-checked="true" aria-label="Remind me 10 min before the end"><i></i></button></div>
+<div class="pay"><div class="row"><div><p class="mut sm">Total</p><div class="tot">3.60</div></div><div class="mut sm" style="text-align:right"><p>2.40 per hour</p><p style="margin-top:4px">Card ending 0142</p></div></div><button class="go">Start parking</button></div>
+</body></html>

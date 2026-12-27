@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Skerra Crossing</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1b3a">
+<style>
+/* type: 72 key value / 28 heading / 16 body / 14 detail.  space: 4 8 16 24 32 48 */
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;font-family:Inter,system-ui,sans-serif;color:#fff;background:#0d1b3a;position:relative;overflow:hidden;font-variant-numeric:tabular-nums}
+.scene{position:absolute;left:0;top:0;width:390px;height:844px;display:block}
+.scrim{position:absolute;left:0;top:0;width:390px;height:300px;background:linear-gradient(rgba(24,26,58,.56) 0,rgba(24,26,58,.56) 214px,rgba(24,26,58,.28) 250px,rgba(24,26,58,0) 300px)}
+.bar{position:absolute;left:24px;right:24px;top:16px;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600}
+.head{position:absolute;left:24px;right:16px;top:40px;height:44px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:14px;font-weight:600;color:rgba(255,255,255,.86)}
+.bell{width:44px;height:44px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center}
+.now{position:absolute;left:24px;top:88px;right:24px}
+.status{display:flex;align-items:center;font-size:16px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:4px;background:#63e6a0;margin-right:8px}
+.status .lead{font-weight:500;color:rgba(255,255,255,.9)}
+.status .sep{margin:0 8px;color:rgba(255,255,255,.6)}
+.key{font-size:72px;line-height:1.05;font-weight:600;letter-spacing:-2px;margin-top:4px;white-space:nowrap}
+.key .u{font-size:28px;font-weight:500;letter-spacing:0;margin:0 12px 0 4px;color:rgba(255,255,255,.88)}
+.cap{font-size:16px;font-weight:500;margin-top:4px;color:rgba(255,255,255,.94)}
+/* the measurement pinned to a tide post in the scene */
+.mark{position:absolute;left:153px;top:483px;width:0;height:0}
+.mark i{position:absolute;left:2px;top:-5px;width:10px;height:10px;border-radius:5px;border:2px solid #fff;background:rgba(6,12,24,.55)}
+.mark b{position:absolute;left:12px;top:-1px;width:12px;height:2px;background:#fff}
+.tag{position:absolute;left:175px;top:467px;height:32px;padding:0 12px 0 8px;border-radius:16px;background:rgba(6,12,24,.88);display:flex;align-items:center;font-size:14px;font-weight:600;white-space:nowrap}
+.tag svg{margin-right:4px}.tag span{font-weight:500;color:rgba(255,255,255,.82);margin-left:8px}
+/* one glass layer. The backdrop is a pre-blurred crop of the scene, so it costs nothing at run time */
+.panel{position:absolute;left:16px;top:600px;width:358px;height:232px;border-radius:24px;border:1px solid rgba(255,255,255,.22);
+ background:linear-gradient(rgba(30,20,16,.58), rgba(20,14,12,.70)),url(glass-day.jpg);background-size:100% 100%;box-shadow:0 16px 32px rgba(0,0,0,.28);padding:16px 16px 4px}
+@media (prefers-reduced-transparency:reduce){.panel{background:#3a2a20}.tag{background:#060c18}}
+dl{display:flex}.cell{flex:1}
+dt{font-size:14px;font-weight:500;color:rgba(255,255,255,.8)}
+dd.big{font-size:28px;line-height:1.2;font-weight:600;margin-top:4px}
+dd.big .u{font-size:16px;font-weight:500;margin-left:4px;color:rgba(255,255,255,.84)}
+dd.val{font-size:16px;line-height:1.5;font-weight:600}
+.r2{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.18)}
+.cta{display:block;width:100%;height:48px;margin-top:12px;border:0;border-radius:12px;background:#fff;color:#0b1730;font:600 16px Inter,system-ui,sans-serif;text-align:center;line-height:48px}
+.more{display:block;height:44px;line-height:44px;text-align:center;font-size:14px;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:3px}
+</style></head><body>
+<img class="scene" src="scene-day.jpg" width="390" height="844" alt="Low sun over the causeway to Skerra Island. The road stands clear of the water on both sides.">
+<div class="scrim"></div>
+<div class="bar" aria-hidden="true"><span>16:20</span>
+ <svg width="52" height="14" viewBox="0 0 52 14" fill="#fff"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/><rect x="27.5" y="1.5" width="21" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="29.5" y="3.5" width="14" height="7" rx="2"/><rect x="50" y="5" width="2" height="4" rx="1" fill-opacity=".5"/></svg></div>
+<header class="head"><span class="brand">Skerra Crossing</span>
+ <button class="bell" aria-label="Notifications"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg></button></header>
+<main>
+<section class="now" aria-label="Mainland to Skerra Island">
+ <p class="status"><i class="dot"></i>Open<span class="sep">·</span><span class="lead">Road floods in</span></p>
+ <h1 class="key">1<span class="u">h</span>24<span class="u">min</span></h1>
+ <p class="cap">Floods at 17:44 · Mainland to Skerra Island</p>
+</section>
+<div class="mark" aria-hidden="true"><i></i><b></b></div>
+<p class="tag"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11.5v-9M3.5 6 7 2.5 10.5 6"/></svg>0.9 m below road<span>rising</span></p>
+<section class="panel">
+ <dl><div class="cell"><dt>Leave by</dt><dd class="big">17:30</dd></div><div class="cell"><dt>Drive across</dt><dd class="big">12<span class="u">min</span></dd></div></dl>
+ <dl class="r2"><div class="cell"><dt>High tide</dt><dd class="val">20:32</dd></div><div class="cell"><dt>Opens again</dt><dd class="val">23:10</dd></div><div class="cell"><dt>Wind</dt><dd class="val">14 km/h</dd></div></dl>
+ <button class="cta">Remind me before it closes</button>
+ <a class="more" href="#tides">Tide times this week</a>
+</section>
+</main>
+</body></html>

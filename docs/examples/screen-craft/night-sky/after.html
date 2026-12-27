@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sky tonight</title>
+<style>
+:root{--ink:#f6e9dc;--soft:#c9b9ab;--lamp:#b8391f;--on-lamp:#fdeee2;--night:#0b0f18}
+*{box-sizing:border-box;margin:0}
+body{width:390px;height:844px;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--night)}
+main{position:relative;width:390px;height:844px;overflow:hidden;background:var(--night) url(scene.jpg) 0 0/390px 844px no-repeat}
+main>*{position:absolute}
+h1,h2,p,dl,dd,dt{font-weight:400}
+.l{font-size:17px;line-height:24px}
+.d{font-size:13px;line-height:16px;color:var(--soft)}
+.n{font-variant-numeric:tabular-nums}
+/* the one thing */
+.when{left:24px;top:56px;width:342px}
+.when h1{font-size:59px;line-height:64px;height:64px;font-weight:600;letter-spacing:-3px;white-space:nowrap;margin:0 0 8px -3px}
+.when h1 span{font-size:26px;line-height:1;letter-spacing:-.4px;font-weight:500;color:var(--soft);margin:0 5px 0 8px}
+.clear{font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.4px}
+/* names in the sky, placed from landmarks.json */
+.sky{left:0;top:0}
+.names{left:0;top:0;width:390px;height:560px}
+.name{position:absolute}
+.name .l{font-weight:600}
+.name .d{color:#f1e5d9}
+/* the night to scale from 19:12, 42.6px an hour: moon still up, best window, clouds back */
+.night{left:24px;top:620px;width:342px;height:8px}
+.facts{left:24px;top:636px;width:342px;height:96px}
+.facts div{position:absolute;white-space:nowrap}
+.facts dd{font-size:17px;line-height:24px;font-weight:600}
+button{left:24px;top:756px;width:342px;height:56px;border:0;border-radius:28px;background:var(--lamp);color:var(--on-lamp);font:600 17px/56px Inter,system-ui,sans-serif;text-align:center;padding:0}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style></head><body><main>
+
+<header class="when">
+  <p class="l">Best time to look up</p>
+  <h1 class="n">22:40<span>to</span>01:15</h1>
+  <p class="clear">Clear skies</p>
+</header>
+
+<svg class="sky" width="390" height="560" viewBox="0 0 390 560" fill="none" aria-hidden="true">
+  <g stroke="#f6e9dc" stroke-opacity=".42" stroke-width="1">
+    <path d="M272.3 275.6L307.3 334.1L303.3 381.7L350.1 369L320.1 321.9L327.6 275.1L306 250.1L272.3 275.6M307.3 334.1L313.9 328.5L320.1 321.9M272.3 275.6L327.6 275.1"/>
+  </g>
+  <circle cx="78.4" cy="276.2" r="15" stroke="#f6e9dc" stroke-opacity=".7"/>
+</svg>
+<section class="names" aria-label="Visible tonight">
+<div class="name" style="left:104px;top:256px">
+  <h2 class="l">Jupiter</h2><p class="d n">South-east, 48° high<br>at 23:00</p>
+</div>
+<div class="name" style="right:24px;top:192px;text-align:right">
+  <h2 class="l">Orion</h2><p class="d n">South, 41° high at 23:30</p>
+</div>
+</section>
+
+<svg class="night" viewBox="0 0 342 8" aria-hidden="true">
+  <defs><linearGradient id="c"><stop offset=".3" stop-color="#f6e9dc" stop-opacity=".34"/><stop offset="1" stop-color="#f6e9dc" stop-opacity="0"/></linearGradient></defs>
+  <rect x="0" y="2" width="138" height="4" rx="2" fill="#f6e9dc" fill-opacity=".34"/>
+  <rect x="148" y="0" width="107" height="8" rx="4" fill="#f6e9dc"/>
+  <rect x="258" y="2" width="84" height="4" rx="2" fill="url(#c)"/>
+</svg>
+<dl class="facts n">
+  <div style="left:0;top:0"><dt class="d">Fully dark from</dt><dd>19:12</dd></div>
+  <div style="left:141px;top:0"><dt class="d">Moon sets</dt><dd>22:31</dd></div>
+  <div style="left:258px;top:0"><dt class="d">Clouds return</dt><dd>01:15</dd></div>
+  <div style="left:0;top:56px"><dt class="d">Cloud cover</dt><dd>8%</dd></div>
+  <div style="left:141px;top:56px"><dt class="d">At midnight</dt><dd>6°C</dd></div>
+  <div style="left:258px;top:56px"><dt class="d">Wind</dt><dd>9 km/h</dd></div>
+</dl>
+<button type="button">Remind me at 22:30</button>
+</main></body></html>

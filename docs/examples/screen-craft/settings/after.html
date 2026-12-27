@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notifications</title>
+<style>
+/* Deep water, wet tile, copper pipe. Copper only ever means "act here". */
+:root{
+  --deep:#06323d; --deep-line:#2c5661; --deep-soft:#b5d0d5;
+  --tile:#f5f9f9; --line:#cfdcde; --ink:#06262f; --soft:#486069; --off:#647b83;
+  --copper:#a8481a; --edge:24px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tile);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:24px}
+form{max-width:480px;margin:0 auto;padding-bottom:96px}
+h1,h2,p{margin:0;font-weight:inherit;font-size:inherit}
+[tabindex]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:0;margin:0;padding:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[tabindex]:focus-visible,button:focus-visible{outline:3px solid var(--copper);outline-offset:2px;border-radius:4px}
+.night [tabindex]:focus-visible{outline-color:#fff}
+
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:8px 0}
+.words{display:block;flex:1;min-width:0}
+.name{display:block;font-weight:600;letter-spacing:-.01em}
+.when{display:block;font-size:14px;line-height:20px;color:var(--soft);font-variant-numeric:tabular-nums}
+
+.sw{display:block;position:relative;flex:none;width:52px;height:32px;border-radius:16px;border:2px solid var(--off)}
+.sw i{display:block;position:absolute;left:6px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--off)}
+[aria-checked="true"] .sw{background:var(--deep);border-color:var(--deep)}
+[aria-checked="true"] .sw i{left:22px;top:2px;width:24px;height:24px;background:#fff}
+
+.night{background:var(--deep);color:#fff;padding:56px var(--edge) 16px;padding-top:max(56px,calc(env(safe-area-inset-top) + 8px))}
+.night h1{color:var(--deep-soft)}
+.night .when{color:var(--deep-soft)}
+.night .sw{border-color:#8fb0b7}
+.night .sw i{background:#8fb0b7}
+.night [aria-checked="true"] .sw{background:#fff;border-color:#fff}
+.night [aria-checked="true"] .sw i{background:var(--deep)}
+.alarm{display:block;position:relative;margin-top:48px;padding:0 84px 0 0}
+.alarm .sw{position:absolute;right:0;top:50%;margin-top:-20px;width:68px;height:40px;border-radius:20px}
+.alarm[aria-checked="true"] .sw i{left:30px;width:32px;height:32px}
+.night .rule{height:1px;margin-top:24px;background:var(--deep-line)}
+.alarm .name{font-size:44px;line-height:48px;letter-spacing:-.04em;margin-left:-2px}
+.alarm .when{font-size:17px;line-height:24px;color:#fff;margin-top:4px}
+.quiet{margin-top:8px}
+
+.rest{padding:16px var(--edge) 24px}
+.group+.group{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.change{flex:none;min-width:48px;padding:12px 0;font-weight:600;color:var(--copper);text-align:right}
+
+.save{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;padding:8px var(--edge) 32px;padding-bottom:max(32px,env(safe-area-inset-bottom));background:var(--tile)}
+.save button{display:block;width:100%;height:56px;padding:0;line-height:56px;border-radius:12px;background:var(--copper);color:#fff;font-weight:600;text-align:center}
+</style>
+</head>
+<body>
+<form>
+  <header class="night">
+    <h1>Notifications</h1>
+    <div class="row alarm" role="switch" tabindex="0" aria-checked="true" aria-labelledby="a1" aria-describedby="a2">
+      <div class="words"><div class="name" id="a1">Leak alarms</div><div class="when" id="a2">Always on, even at night</div></div>
+      <div class="sw"><i></i></div>
+    </div>
+    <div class="rule"></div>
+    <div class="row quiet" role="switch" tabindex="0" aria-checked="true" aria-labelledby="b1" aria-describedby="b2">
+      <div class="words"><div class="name" id="b1">Quiet hours</div><div class="when" id="b2">22:00 to 07:00</div></div>
+      <div class="sw"><i></i></div>
+    </div>
+  </header>
+
+  <main class="rest">
+    <div class="group">
+      <div class="row" role="switch" tabindex="0" aria-checked="true" aria-labelledby="c1" aria-describedby="c2">
+        <div class="words"><div class="name" id="c1">Low battery</div><div class="when" id="c2">When a sensor drops below 15%</div></div>
+        <div class="sw"><i></i></div>
+      </div>
+      <div class="row" role="switch" tabindex="0" aria-checked="false" aria-labelledby="d1" aria-describedby="d2">
+        <div class="words"><div class="name" id="d1">Sensor offline</div><div class="when" id="d2">After 30 minutes without a signal</div></div>
+        <div class="sw"><i></i></div>
+      </div>
+    </div>
+    <div class="group">
+      <div class="row" role="switch" tabindex="0" aria-checked="true" aria-labelledby="e1" aria-describedby="e2">
+        <div class="words"><div class="name" id="e1">Weekly water report</div><div class="when" id="e2">Mondays at 09:00, by email</div></div>
+        <div class="sw"><i></i></div>
+      </div>
+      <div class="row" role="switch" tabindex="0" aria-checked="false" aria-labelledby="f1" aria-describedby="f2">
+        <div class="words"><div class="name" id="f1">Tips and offers</div><div class="when" id="f2">About twice a month</div></div>
+        <div class="sw"><i></i></div>
+      </div>
+    </div>
+    <div class="group">
+      <div class="row">
+        <div class="words"><div class="name" id="g1">Send to</div><div class="when" id="g2">This phone and 2 others</div></div>
+        <div class="change" role="button" tabindex="0" id="g3" aria-labelledby="g3 g1" aria-describedby="g2">Change</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="save"><button type="submit">Save preferences</button></div>
+</form>
+<script>
+document.querySelectorAll('[role=switch]').forEach(function(s){
+  function flip(){s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true')}
+  s.addEventListener('click',flip);
+  s.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
+});
+document.querySelector('form').addEventListener('submit',function(e){e.preventDefault()});
+</script>
+</body>
+</html>
