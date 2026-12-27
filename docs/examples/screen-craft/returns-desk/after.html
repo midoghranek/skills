@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Returns desk</title>
+<style>
+:root{
+  --ink:#1b2a2d;--muted:#52636a;--line:#d3dcdd;--edge:#7c8d91;--page:#f2f5f5;--paper:#fff;
+  --accent:#0b5f6b;            /* act here */
+  --hold:#f6bd4b;--late:#f4b3a6;--cart:#a9d0cc; /* where the book goes; always with words */
+  --late-text:#a8321f;
+  --key:2.5rem;--head:1.25rem;--body:1rem;--detail:.8125rem
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:760px;font:400 var(--body)/1.5 Inter,sans-serif;background:var(--page);color:var(--ink);font-variant-numeric:tabular-nums;display:flex;flex-direction:column}
+h1,h2,p,ol,dl,dd{margin:0;padding:0}ol{list-style:none}
+h1,h2{font-size:var(--body);font-weight:600}
+a{color:var(--accent);font-weight:500}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.top{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 32px;background:var(--paper);border-bottom:1px solid var(--line)}
+.top p{color:var(--muted)}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 304px;flex:1}
+.work{padding:24px 32px}
+.side{padding:24px 32px;background:var(--paper);border-left:1px solid var(--line)}
+
+/* Scan: always focused, always in the same place */
+.ask{display:flex;gap:16px;margin-bottom:8px;color:var(--muted)}
+.ask label{font-weight:600;color:var(--ink)}
+.scan .row{display:flex;gap:8px}
+.field{flex:1;display:flex;align-items:center;gap:16px;height:56px;padding:0 16px;background:var(--paper);border:2px solid var(--accent);border-radius:8px}
+.field svg{flex:none;width:28px;height:24px}
+.field input{flex:1;min-width:0;height:48px;border:0;padding:0;background:none;outline:0}
+.field:focus-within{outline:3px solid #0b5f6b40}
+.go{flex:none;width:144px;height:56px;padding:0;border:2px solid var(--accent);line-height:52px;text-align:center;border-radius:8px;background:none;color:var(--accent);font-weight:600} /* outline: the scanner submits by itself */
+
+/* Spine label: the call number as it is printed on the book */
+.spine{display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--paper);border:1px solid var(--edge);border-radius:2px;width:56px;height:36px;font-size:var(--detail);line-height:16px;font-weight:600}
+
+/* The book in hand */
+.last{margin-top:16px;border-radius:8px;background:var(--cart)}
+.last.hold{background:var(--hold)}.last.late{background:var(--late)}
+.book{display:flex;align-items:flex-start;min-height:168px;gap:32px;padding:24px 24px 8px}
+.what{flex:1;min-width:0}
+.last .spine{flex:none;width:112px;height:120px;border:0;font-size:var(--head);line-height:32px;font-weight:700}
+.dest{font-size:var(--key);line-height:1.1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:normal}
+.name{margin-top:8px;font-size:var(--head);line-height:1.3;font-weight:500}
+.when{margin-top:4px}
+.after{display:flex;gap:8px;padding:0 24px 16px 168px}
+.quiet{flex:none;width:144px;min-height:36px;padding:0;text-align:left;line-height:36px;border:0;background:none;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+
+.listhead{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 8px}
+.rows li{display:grid;grid-template-columns:56px minmax(0,1fr) 160px 56px;align-items:center;gap:16px;height:44px;border-top:1px solid var(--line)}
+.rows b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows time{color:var(--muted);text-align:right}
+.rows .late{color:var(--late-text);font-weight:600}
+
+.count{font-size:var(--head);line-height:1.3;font-weight:700;margin-top:4px}
+.count span{font-size:var(--body);font-weight:400;color:var(--muted)}
+.bar{height:8px;margin:8px 0 16px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:8px;width:80%;background:var(--ink)}
+.new{width:100%;height:40px;padding:0;line-height:38px;text-align:center;border:1px solid var(--edge);border-radius:8px;background:var(--paper);font-weight:500}
+.today{margin-top:32px;border-top:1px solid var(--line)}
+.today div{display:flex;justify-content:space-between;align-items:center;height:44px;border-bottom:1px solid var(--line)}
+.today dt{color:var(--muted)}.today dd{font-weight:600}
+
+@media (max-width:860px){
+  .desk{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}
+  .work,.side,.top{padding-left:16px;padding-right:16px}
+  .scan .row,.after{flex-wrap:wrap}.field{flex-basis:100%}
+  .book{flex-wrap:wrap;min-height:0;gap:16px;padding:16px}.after{padding:0 8px 8px}
+  .rows li{grid-template-columns:56px minmax(0,1fr) auto;height:auto;padding:8px 0}
+  .rows b{grid-column:2/-1;white-space:normal}.rows .to{grid-column:2}
+}
+</style></head><body>
+<header class="top"><h1>Returns desk</h1><p>Noor</p></header>
+<div class="desk">
+<main class="work">
+  <form class="scan">
+    <div class="ask"><label for="code">Quick return</label><span id="hint">Scan or type a barcode...</span></div>
+    <div class="row">
+      <div class="field">
+        <svg viewBox="0 0 28 24" fill="none" stroke="#0b5f6b" stroke-width="2" aria-hidden="true"><path d="M2 3v18M7 3v18M11 3v18M17 3v18M21 3v18M26 3v18"/></svg>
+        <input id="code" autocomplete="off" autofocus aria-describedby="hint">
+      </div>
+      <button class="go">Return book</button>
+    </div>
+  </form>
+
+  <section class="last hold" aria-label="Last return">
+    <div class="book" role="status">
+      <p class="spine"><span>813.6</span> <span>HAL</span></p>
+      <div class="what">
+        <p class="dest">Hold: shelf H-12</p>
+        <p class="name">The Salt Road</p>
+        <p class="when"><time>14:32</time></p>
+      </div>
+    </div>
+    <div class="after"><button class="quiet" type="button">Undo last return</button><button class="quiet" type="button">Report damage</button></div>
+  </section>
+
+  <section aria-labelledby="rh">
+    <div class="listhead"><h2 id="rh">Recent returns</h2><a href="#">View all returns</a></div>
+    <ol class="rows">
+      <li><span class="spine"><span>588.2</span> <span>ORT</span></span><b>Field Guide to Mosses</b><span class="to">Cart 3</span><time>14:31</time></li>
+      <li><span class="spine"><span>385.0</span> <span>VEG</span></span><b>Night Trains</b><span class="to late">9 days late, $2.70</span><time>14:31</time></li>
+      <li><span class="spine"><span>641.8</span> <span>AKI</span></span><b>Bread by Hand</b><span class="to">Cart 3</span><time>14:30</time></li>
+      <li><span class="spine"><span>666.1</span> <span>DUN</span></span><b>A Short History of Glass</b><span class="to">Cart 3</span><time>14:29</time></li>
+    </ol>
+  </section>
+</main>
+<aside class="side" aria-label="Cart and today">
+  <h2>On this cart</h2>
+  <p class="count">32 <span>of 40</span></p>
+  <div class="bar" aria-hidden="true"><i></i></div>
+  <button class="new" type="button">Start a new cart</button>
+  <dl class="today">
+    <div><dt>Returned today</dt><dd>148</dd></div>
+    <div><dt>Late today</dt><dd>11</dd></div>
+    <div><dt>On hold for others</dt><dd>6</dd></div>
+  </dl>
+</aside>
+</div>
+</body></html>

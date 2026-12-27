@@ -1,0 +1,12 @@
+{
+  "name": "midoghranek-skills",
+  "description": "General skills for AI coding agents, grouped by field",
+  "owner": { "name": "midoghranek" },
+  "plugins": [
+    {
+      "name": "ui-design",
+      "source": "./plugins/ui-design",
+      "description": "Skills for designing and reviewing app and web screens, for any product or framework"
+    }
+  ]
+}
