@@ -26,6 +26,35 @@ A tide crossing app. The sea stands where the data says it stands. [Sharper vide
 
 The "before" screens were written for this page in the usual generic style. [All examples](docs/examples/screen-craft/README.md) shows one stage by stage, how each was made, and what was not tested.
 
+## progress-tracker
+
+It gives one long task a live page of its own: how far it is, what is left, and which agent is doing what right now.
+
+<img src="docs/examples/progress-tracker/checkout.webp" width="1000" alt="A progress page titled Checkout migration at 65%. Five cartoon price tags hang from a rail, one for each agent, with its model, its state and its current job. Below, each workstream has a percentage bar and a checklist.">
+
+An invented task, made with the skill's own template. [The page's source](docs/examples/progress-tracker/checkout.html)
+
+- **Starts** by itself on a task of about four steps or more, or when you ask for a checklist, a progress bar or a percentage.
+- **Updates** at milestones, not on a timer, so it costs few tokens. Ask for closer to live if you want it.
+- **Stays honest:** an item is ticked only after its tests ran or its build was checked, and a blocker is written on the page.
+- **Survives a new session:** the page and the notes say where the work stopped and what comes next.
+- **Cleans up:** when the task ends you get a summary, and the page is deleted.
+
+In Claude it is a private artifact with a link. In Codex or a plain terminal it is a local HTML file that you open and refresh.
+
+```
+Use progress-tracker for this task: move checkout to the new payment form.
+```
+
+### Use it on every long task
+
+Add this to your project's `CLAUDE.md` or `AGENTS.md`:
+
+```
+For any task with 4 or more steps, or that uses subagents, use the progress-tracker skill.
+Update it at milestones, and mark an item done only after it is verified.
+```
+
 ## What is inside
 
 Skills are grouped by field. Each field is a plugin, so you install only the ones you need.
@@ -33,6 +62,7 @@ Skills are grouped by field. Each field is a plugin, so you install only the one
 | Plugin | Skill | What it does |
 | :- | :- | :- |
 | `ui-design` | [`screen-craft`](plugins/ui-design/skills/screen-craft/SKILL.md) | Designs or redesigns one screen in four stages: purpose, fundamentals, one signature element, audit |
+| `workflow` | [`progress-tracker`](plugins/workflow/skills/progress-tracker/SKILL.md) | Follows one long task on a live page: overall %, a checklist per workstream, and who is working on what |
 
 ## Install
 
@@ -41,18 +71,20 @@ Skills are grouped by field. Each field is a plugin, so you install only the one
 ```
 claude plugin marketplace add midoghranek/skills
 claude plugin install ui-design@midoghranek-skills
+claude plugin install workflow@midoghranek-skills
 ```
 
-Then, in a session: `/ui-design:screen-craft` followed by the screen you want. Claude can also pick the skill by itself when the request fits.
+Then, in a session: `/ui-design:screen-craft` followed by the screen you want, or `/workflow:progress-tracker` followed by the task. Claude can also pick a skill by itself when the request fits.
 
 ### Codex
 
 ```
 codex plugin marketplace add midoghranek/skills
 codex plugin add ui-design@midoghranek-skills
+codex plugin add workflow@midoghranek-skills
 ```
 
-Then type `$` in a session and choose `ui-design:screen-craft`. Call it by name: recent Codex versions leave skill descriptions out of the starting list, so it is less likely to pick the skill by itself.
+Then type `$` in a session and choose `ui-design:screen-craft` or `workflow:progress-tracker`. Call it by name: recent Codex versions leave skill descriptions out of the starting list, so it is less likely to pick the skill by itself.
 
 ### One skill, without the plugin
 
@@ -68,6 +100,7 @@ Copy the skill's folder (the one that holds `SKILL.md`) to:
 ```
 claude plugin marketplace update midoghranek-skills
 claude plugin update ui-design@midoghranek-skills
+claude plugin update workflow@midoghranek-skills
 codex plugin marketplace upgrade midoghranek-skills
 ```
 

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project progress</title>
+<meta name="claude:search" content="A live progress tracker. Overall completion bar, a wall of cartoon price-tag characters that shows who is working on what, then a checklist per workstream with its own percentage bar. Deep coloured header band with large figures, plain checklist below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#10201c,#e8f1ed);--mut:light-dark(#4d5f59,#9fb3ab);--line:light-dark(#e3ebe8,#22332e);--g:#00463c;--lime:#e6f5c8;--co:#ff6f59;--ok:light-dark(#00634f,#7fd8b4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--g);color:#fff}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+header .w{padding-top:40px;padding-bottom:36px}
+h1{font:700 clamp(32px,5vw,50px)/1.05 "Inter Tight",sans-serif;margin:0 0 6px}
+.sub{color:var(--lime);margin:0 0 26px}
+.big{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.pct{font:700 clamp(64px,12vw,120px)/.9 "Inter Tight",sans-serif;color:var(--lime)}
+.bar{height:14px;border-radius:7px;background:rgba(255,255,255,.18);overflow:hidden;flex:1 1 260px;margin-bottom:10px}
+.bar i{display:block;height:100%;background:var(--lime);border-radius:7px;transition:width .6s}
+.meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px;color:var(--lime);font-size:15px}
+.meta b{color:#fff;font-weight:600}
+main .w{padding-top:28px;padding-bottom:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:28px}
+section{border-top:3px solid var(--ink);padding-top:14px}
+h2{font:700 22px/1.2 "Inter Tight",sans-serif;margin:0;display:flex;justify-content:space-between;gap:12px}
+h2 span{color:var(--ok)}
+.sb{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:10px 0 12px}
+.sb i{display:block;height:100%;background:var(--ok)}
+.st{font-size:14px;color:var(--mut);margin:0 0 8px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+li::before{flex:none;width:20px;height:20px;border-radius:50%;margin-top:2px;content:"";border:2px solid var(--line)}
+li.d::before{background:var(--ok);border-color:var(--ok);content:"✓";color:var(--bg);font-size:12px;line-height:16px;text-align:center;font-weight:700}
+li.p::before{border-color:var(--co);background:conic-gradient(var(--co) 50%,transparent 0)}
+li.d{color:var(--mut)}
+li.p{font-weight:600}
+.note{font-size:13px;color:var(--mut);margin-top:6px}
+/* look "blue": blue, lime and ink */
+:root[data-look=blue]{--bg:light-dark(#ffffff,#0b1033);--ink:light-dark(#0b1033,#eef0ff);--mut:light-dark(#4a5072,#c5cae6);--line:light-dark(#dde3ff,#2a3166);--g:#1428d4;--lime:#b9f34a;--co:#e08600;--ok:light-dark(#1428d4,#b9f34a)}
+/* the team wall: one hanging price tag for each agent */
+.team{list-style:none;margin:0;padding:0 0 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.team:empty{display:none}
+.team li{display:block;border:0;border-top:5px solid #0b1033;padding:0 8px 22px;text-align:center;color:#fff;font-weight:400;font-size:14px;line-height:1.4}
+.team li::before{content:none}
+.team svg{display:block;width:132px;height:176px;margin:0 auto 6px;overflow:visible}
+.team .sw{transform-origin:66px 0}
+.team .work .sw{animation:sw 2.6s ease-in-out infinite alternate}
+.team .work .tool{animation:tool .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 90%}
+.team .work .eye{animation:bl 4.2s infinite;transform-box:fill-box;transform-origin:center}
+.team .rest svg{opacity:.72}
+.team h3{font:700 19px/1.15 "Inter Tight",sans-serif;margin:0}
+.team .mo{margin:2px 0 8px;color:#dfe4ff;font-size:13px;overflow-wrap:anywhere}
+.team .chip{display:inline-block;border-radius:99px;padding:2px 10px;font-weight:600;font-size:13px;background:#0b1033;color:#fff}
+.team .work .chip{background:var(--lime);color:#0b1033}
+.team .job{margin:8px auto 0;max-width:210px;text-wrap:balance}
+.team .cnt{margin:10px auto 0;max-width:150px;font-size:13px}
+.team .cnt i{display:block;height:8px;border-radius:4px;background:var(--lime);margin:0 auto 4px;min-width:8px}
+@keyframes sw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes tool{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
+@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media(max-width:420px){.team{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}.team *{animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1 id="title"></h1>
+<p class="sub" id="sub"></p>
+<div class="big"><div class="pct" id="pct"></div><div class="bar"><i id="bar"></i></div></div>
+<div class="meta" id="meta"></div>
+</div><div class="w"><ul class="team" id="team"></ul></div></header>
+<main><div class="w" id="ws"></div></main>
+<div class="w"><p class="note" id="note"></p></div>
+<script id="data" type="application/json">
+{
+ "title": "Checkout migration",
+ "updated": "16:40",
+ "note": "Percentages are estimates from verified work (commits, test runs, builds).",
+ "agents": 2,
+ "team": [
+  {
+   "n": "Lead",
+   "m": "Claude Opus, main session",
+   "r": "lead",
+   "st": "work",
+   "job": "Reviewing the refund changes before the merge",
+   "done": 6
+  },
+  {
+   "n": "Builder",
+   "m": "Claude Sonnet, subagent",
+   "r": "engineer",
+   "st": "work",
+   "job": "Moving saved cards to the new payment form",
+   "done": 9
+  },
+  {
+   "n": "Checker",
+   "m": "GPT, Codex",
+   "r": "tester",
+   "st": "work",
+   "job": "Running the 48 checkout tests on staging",
+   "done": 4
+  },
+  {
+   "n": "Reader",
+   "m": "Claude Opus, subagent",
+   "r": "reviewer",
+   "st": "wait",
+   "job": "Reviews the payment form when the tests pass"
+  },
+  {
+   "n": "Writer",
+   "m": "Claude Haiku, subagent",
+   "r": "writer",
+   "st": "rest",
+   "job": "Release notes, after the review"
+  }
+ ],
+ "ws": [
+  {
+   "n": "Cart and totals",
+   "w": 30,
+   "pct": 100,
+   "s": "Merged, 31 tests pass",
+   "items": [
+    [
+     "d",
+     "Move totals to the server"
+    ],
+    [
+     "d",
+     "Discount codes"
+    ],
+    [
+     "d",
+     "Tax by country"
+    ]
+   ]
+  },
+  {
+   "n": "Payment form",
+   "w": 40,
+   "pct": 55,
+   "s": "Staging tests started at 16:32",
+   "items": [
+    [
+     "d",
+     "New form behind a flag"
+    ],
+    [
+     "d",
+     "Card errors in plain words"
+    ],
+    [
+     "p",
+     "Saved cards"
+    ],
+    [
+     "p",
+     "48 checkout tests on staging"
+    ],
+    [
+     "",
+     "Apple Pay on a real iPhone"
+    ]
+   ]
+  },
+  {
+   "n": "Refunds",
+   "w": 20,
+   "pct": 65,
+   "s": "In review",
+   "items": [
+    [
+     "d",
+     "Full refunds"
+    ],
+    [
+     "p",
+     "Partial refunds"
+    ]
+   ]
+  },
+  {
+   "n": "Release",
+   "w": 10,
+   "pct": 0,
+   "s": "Waits for your yes on the date",
+   "items": [
+    [
+     "",
+     "Turn the flag on for 10%"
+    ],
+    [
+     "",
+     "Release notes"
+    ]
+   ]
+  }
+ ]
+}
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const tot=Math.round(D.ws.reduce((a,w)=>a+w.w*w.pct/100,0));
+const $=i=>document.getElementById(i);
+$('title').textContent=D.title;document.title=D.title+' · progress';$('note').textContent=(D.note||'')+' Weights: '+D.ws.map(w=>w.n+' '+w.w+'%').join(', ')+'.';
+$('pct').textContent=tot+'%';
+$('bar').style.width=tot+'%';
+$('sub').textContent='Last updated '+D.updated;
+const all=D.ws.flatMap(w=>w.items),done=all.filter(i=>i[0]=='d').length,act=all.filter(i=>i[0]=='p').length;
+$('meta').innerHTML=`<span><b>${done}</b> of ${all.length} items done</span><span><b>${act}</b> in progress</span><span><b>${+D.agents||0}</b> agents running</span>`;
+if(D.look)document.documentElement.dataset.look=D.look;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('ws').innerHTML=D.ws.map(w=>`<section><h2>${esc(w.n)} <span>${w.pct}%</span></h2><div class="sb"><i style="width:${w.pct}%"></i></div><p class="st">${esc(w.s)}</p><ul>${w.items.map(i=>`<li class="${i[0]}">${esc(i[1])}</li>`).join('')}</ul></section>`).join('');
+// team: {n name, m model, r role, st work|wait|rest|done, job, done finished jobs}
+const K='#0b1033',L=(d,w=4)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const F=(d,c)=>`<path d="${d}" fill="${c}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`;
+const COL=['#b9f34a','#ffffff','#ffb454','#ffc2d1','#9fdcff','#d9ccff','#ffe45c'];
+const HAT={lead:L('M26 92 Q26 52 66 52 Q106 52 106 92',5)+F('M18 88 h14 v22 h-14 Z','#ff6f59')+F('M100 88 h14 v22 h-14 Z','#ff6f59'),
+ director:F('M28 62 Q30 40 68 42 Q110 44 104 64 Q66 74 28 62 Z','#ff6f59')+L('M70 42 l4 -9'),
+ engineer:F('M30 66 Q32 38 66 38 Q100 38 102 66 Z','#ffd21f')+F('M22 64 h88 v8 h-88 Z','#ffd21f'),
+ writer:F('M30 64 L66 48 L102 64 L66 78 Z','#5b6cff')+L('M96 66 v18'),
+ tester:F('M28 66 Q30 42 66 42 Q100 42 102 66 Z','#5b6cff')+F('M20 64 h54 v8 h-54 Z','#5b6cff'),reviewer:'',helper:F('M34 62 Q66 44 98 62 L94 72 Q66 58 38 72 Z','#ff6f59')};
+const TOOL={lead:F('M98 122 h26 v34 h-26 Z','#fff')+L('M104 132 h14 M104 140 h14 M104 148 h8',3),
+ director:F('M104 160 L118 122 L124 124 L111 163 Z','#c98a4b')+F('M117 124 Q116 110 126 106 Q130 116 124 126 Z','#1428d4'),
+ engineer:F('M104 158 L112 130 Q104 120 112 112 L116 121 L122 120 L124 111 Q132 120 120 132 L112 161 Z','#dfe4ff'),
+ reviewer:F('M104 162 L111 140 L118 142 L110 165 Z','#c98a4b')+`<circle cx="117" cy="126" r="14" fill="#fff" fill-opacity=".8" stroke="${K}" stroke-width="4"/>`,
+ writer:F('M102 160 L118 116 L127 119 L111 163 L103 168 Z','#ffd21f')+L('M116 122 l8 3',3),
+ tester:F('M102 118 h22 v40 h-22 Z','#0b1033')+F('M106 124 h14 v26 h-14 Z','#9fdcff'),
+ helper:F('M110 116 h6 v28 h-6 Z','#c98a4b')+F('M102 144 h22 l4 18 h-30 Z','#ffd21f')};
+const face=(st,r)=>st=='rest'?L('M44 98 q7 6 14 0 M74 98 q7 6 14 0')+L('M60 116 q6 4 12 0')+`<text x="104" y="52" font-size="20" font-weight="700" fill="#fff">z</text><text x="116" y="36" font-size="26" font-weight="700" fill="#fff">z</text>`
+ :(st=='done'?L('M43 98 q7 -9 14 0 M75 98 q7 -9 14 0'):`<circle class="eye" cx="51" cy="95" r="5.5" fill="${K}"/><circle class="eye" cx="81" cy="95" r="5.5" fill="${K}"/>`)+(st=='wait'?L('M58 115 h16'):L('M50 110 Q66 127 82 110'))+(r=='reviewer'?`<g fill="none" stroke="${K}" stroke-width="4"><circle cx="51" cy="95" r="13"/><circle cx="81" cy="95" r="13"/><path d="M64 95 h4"/></g>`:'');
+const T=D.team||[],most=Math.max(1,...T.map(t=>t.done||0)),SAY={work:'Working now',wait:'Up next',rest:'Resting',done:'Finished'};
+$('team').innerHTML=T.map((t,i)=>{const r=HAT[t.r]===undefined?'helper':t.r,st=SAY[t.st]?t.st:'rest';return `<li class="${st}"><svg viewBox="0 0 132 176" aria-hidden="true"><g class="sw">${L('M66 0 V38',3)}<path d="M50 28 h32 L108 54 Q112 58 112 64 V146 Q112 158 100 158 H32 Q20 158 20 146 V64 Q20 58 24 54 Z" fill="${COL[i%COL.length]}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><circle cx="66" cy="40" r="5" fill="#0b1033"/>${L('M44 158 v12 h-8 M88 158 v12 h8')}${face(st,r)}${HAT[r]}<g class="tool">${TOOL[r]}</g></g></svg><h3>${esc(t.n)}</h3><p class="mo">${esc(t.m)}</p><span class="chip">${SAY[st]}</span><p class="job">${esc(t.job||'')}</p>${t.done?`<div class="cnt"><i style="width:${Math.round(100*t.done/most)}%"></i>${+t.done} jobs in the log</div>`:''}</li>`}).join('');
+}
+</script>
+</body>
+</html>

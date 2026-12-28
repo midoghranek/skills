@@ -7,6 +7,11 @@
       "name": "ui-design",
       "source": "./plugins/ui-design",
       "description": "Skills for designing and reviewing app and web screens, for any product or framework"
+    },
+    {
+      "name": "workflow",
+      "source": "./plugins/workflow",
+      "description": "Skills for running long tasks with AI agents and keeping the person informed, for any project"
     }
   ]
 }

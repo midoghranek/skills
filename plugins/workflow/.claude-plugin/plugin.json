@@ -1,0 +1,6 @@
+{
+  "name": "workflow",
+  "description": "Skills for running long tasks with AI agents and keeping the person informed, for any project",
+  "author": { "name": "midoghranek" },
+  "license": "MIT"
+}
